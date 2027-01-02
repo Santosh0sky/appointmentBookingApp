@@ -1,6 +1,13 @@
-import React from 'react';
-
-export default function InputField({ label, name, value, onChange, type = 'text', autoComplete }) {
+export default function InputField({
+  label,
+  name,
+  value,
+  onChange,
+  type = 'text',
+  autoComplete,
+  placeholder,
+  required = true,
+}) {
   return (
     <label className="field">
       <span className="field__label">{label}</span>
@@ -9,8 +16,9 @@ export default function InputField({ label, name, value, onChange, type = 'text'
         name={name}
         value={value}
         onChange={onChange}
-        required
+        required={required}
         autoComplete={autoComplete}
+        placeholder={placeholder}
         type={type}
       />
     </label>

@@ -1,28 +1,27 @@
 import mysql from 'mysql2/promise';
 import { Sequelize } from 'sequelize';
+import { env } from '../config/env.js';
 
-const DB_NAME = 'Appointment';
-const DB_CONFIG = {
-  host: 'localhost',
-  user: 'root',
-  password: '123456',
-};
+export async function ensureDatabase() {
+  if (!env.AUTO_CREATE_DB) return;
 
-async function ensureDatabase() {
   const conn = await mysql.createConnection({
-    ...DB_CONFIG,
+    host: env.DB_HOST,
+    port: env.DB_PORT,
+    user: env.DB_USER,
+    password: env.DB_PASSWORD,
     multipleStatements: true,
   });
 
-  await conn.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`);
+  await conn.query(
+    `CREATE DATABASE IF NOT EXISTS \`${env.DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;`,
+  );
   await conn.end();
 }
 
-// Ensure the database exists before instantiating Sequelize
-await ensureDatabase();
-
-const sequelize = new Sequelize(DB_NAME, DB_CONFIG.user, DB_CONFIG.password, {
-  host: DB_CONFIG.host,
+const sequelize = new Sequelize(env.DB_NAME, env.DB_USER, env.DB_PASSWORD, {
+  host: env.DB_HOST,
+  port: env.DB_PORT,
   dialect: 'mysql',
   logging: false,
   pool: {

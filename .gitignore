@@ -1,16 +1,22 @@
+# Environment variables
+.env
+.env.local
+frontend/.env
+frontend/.env.local
+
 # Node modules
 node_modules/
-
-# Vite build output
-dist/
-.vite/
-
-# Frontend dependencies
 frontend/node_modules/
+
+# Build output
+dist/
+frontend/dist/
+.vite/
 
 # Logs
 logs
 *.log
 npm-debug.log*
+.claude/
 *.claude
 claude
